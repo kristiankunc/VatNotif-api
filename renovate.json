@@ -7,9 +7,13 @@
   "timezone": "Europe/Prague",
   "rangeStrategy": "bump",
   "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "pinDigests": true,
   "platformAutomerge": true,
+  "rebaseWhen": "behind-base-branch",
   "vulnerabilityAlerts": {
-    "minimumReleaseAge": null
+    "minimumReleaseAge": null,
+    "schedule": ["at any time"]
   },
   "lockFileMaintenance": {
     "enabled": true,
@@ -19,7 +23,7 @@
   "packageRules": [
     {
       "description": "Pins, replacements and rollbacks should not wait for the release age",
-      "matchUpdateTypes": ["pin", "pinDigest", "replacement", "rollback", "bump", "lockFileMaintenance"],
+      "matchUpdateTypes": ["pin", "pinDigest", "replacement", "rollback", "bump"],
       "minimumReleaseAge": null
     },
     {
@@ -45,6 +49,13 @@
       "matchManagers": ["dockerfile", "docker-compose"],
       "groupName": "docker images",
       "automerge": false
+    },
+    {
+      "description": "Node.js runtime bumps across Actions and Docker in one PR",
+      "matchDepNames": ["node"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "node.js",
+      "automerge": true
     }
   ]
 }

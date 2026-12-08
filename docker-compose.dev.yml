@@ -13,7 +13,7 @@ services:
       - mysql_data:/var/lib/mysql
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
+    image: phpmyadmin/phpmyadmin:5
     container_name: phpmyadmin
     restart: always
     environment:
